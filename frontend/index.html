@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ConNexo — Conectados para solucionar</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="icon" href="img/logo.png">
+</head>
+
+<body>
+    <header class="header">
+        <div class="contenedor header-contenido">
+            <a href="#inicio" class="marca">
+                <img src="/img/logo.png" alt="Logo ConNexo" width="42" height="42" />
+                <span class="marca-nombre">ConNexo</span>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="/admin.html" class="btn-admin-nav">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="inicio" class="hero">
+            <div class="contenedor hero-grid">
+                <div>
+                    <span class="hero-badge">Soporte técnico · Hardware · Software · Redes</span>
+                    <h1>ConNexo</h1>
+                    <p class="hero-eslogan">“Conectados para solucionar”</p>
+                    <p>
+                        Brindamos soluciones informáticas responsables y claras para usuarios particulares,
+                        comercios y PyMEs: mantenimiento preventivo y correctivo, asistencia técnica,
+                        armado y actualización de equipos, redes y asesoramiento.
+                    </p>
+                    <div class="hero-acciones">
+                        <a href="#servicios" class="btn btn-primario">Ver servicios</a>
+                        <a href="#contacto" class="btn btn-secundario">Enviar consulta</a>
+                    </div>
+                </div>
+
+                <aside class="hero-tarjeta">
+                    <h2>Nuestro enfoque de trabajo</h2>
+                    <ul>
+                        <li><strong>Diagnóstico previo:</strong> detectamos la causa real antes de intervenir.</li>
+                        <li><strong>Comunicación clara:</strong> costos, tiempos y pasos explicados sin vueltas.</li>
+                        <li><strong>Confidencialidad e integridad:</strong> cuidamos tus datos y equipos.</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <section id="nosotros" class="seccion seccion-blanca">
+            <div class="contenedor">
+                <div class="titulo-seccion">
+                    <h2>Nosotros</h2>
+                    <p>
+                        Vínculo cercano entre las personas y la tecnología, con soluciones adaptadas a cada
+                        situación y público.
+                    </p>
+                </div>
+
+                <div class="nosotros-grid">
+                    <article class="card-info">
+                        <h3>Misión</h3>
+                        <p>
+                            Acompañar a usuarios particulares, locales comerciales y PyMEs en la resolución de sus
+                            necesidades tecnológicas mediante mantenimiento, soporte, hardware, software y redes
+                            adaptadas a cada cliente.
+                        </p>
+                    </article>
+
+                    <article class="card-info">
+                        <h3>Visión</h3>
+                        <p>
+                            Consolidarnos como un referente confiable y cercano en asistencia informática,
+                            reconocido por su diagnóstico responsable, claridad y cuidado de la información.
+                        </p>
+                    </article>
+
+                    <article class="card-info">
+                        <h3>Valores y compromiso</h3>
+                        <ul>
+                            <li><strong>Confidencialidad:</strong> resguardo de datos y archivos.</li>
+                            <li><strong>Integridad:</strong> sin cambios en datos sin autorización.</li>
+                            <li><strong>Responsabilidad y cercanía:</strong> seguimiento claro y preventivo.</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="compromiso-box">
+                    <strong>Público objetivo:</strong> orientados a hogares que buscan soluciones accesibles y a
+                    comercios / PyMEs que necesitan continuidad operativa sin interrupciones innecesarias.
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="seccion">
+            <div class="contenedor">
+                <div class="titulo-seccion">
+                    <h2>Servicios</h2>
+                    <p>Conocé nuestras prestaciones disponibles. Podés solicitar presupuesto o consultar.</p>
+                </div>
+
+                <div id="servicios-lista" class="servicios-grid">
+                    <p id="servicios-estado">Cargando servicios...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="seccion seccion-blanca">
+            <div class="contenedor">
+                <div class="titulo-seccion">
+                    <h2>Contacto</h2>
+                    <p>Contanos qué necesitás y te respondemos a la brevedad.</p>
+                </div>
+
+                <form id="form-consulta" class="form-contenedor" novalidate>
+                    <div class="form-fila">
+                        <div class="campo">
+                            <label for="nombre">Nombre completo *</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej: Lucía Gómez" required />
+                            <div class="campo-error" id="error-nombre"></div>
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" name="email" placeholder="nombre@correo.com" required />
+                            <div class="campo-error" id="error-email"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-fila">
+                        <div class="campo">
+                            <label for="telefono">Teléfono (opcional)</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="Ej: 2964-123456" />
+                            <div class="campo-error" id="error-telefono"></div>
+                        </div>
+
+                        <div class="campo">
+                            <label for="servicio_id">Servicio de interés (opcional)</label>
+                            <select id="servicio_id" name="servicio_id">
+                                <option value="">-- Seleccionar un servicio (opcional) --</option>
+                            </select>
+                            <div class="campo-error" id="error-servicio"></div>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="asunto">Asunto *</label>
+                        <input type="text" id="asunto" name="asunto" placeholder="Ej: Limpieza y revisión de PC"
+                            required />
+                        <div class="campo-error" id="error-asunto"></div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje">Mensaje * (mínimo 10 caracteres)</label>
+                        <textarea id="mensaje" name="mensaje" rows="4"
+                            placeholder="Describí el problema o lo que necesitás..." required></textarea>
+                        <div class="campo-error" id="error-mensaje"></div>
+                    </div>
+
+                    <button type="submit" id="btn-enviar" class="btn btn-primario">Enviar consulta</button>
+
+                    <div id="estado-envio" class="estado-envio" role="alert"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="contenedor">
+            <p><strong>ConNexo</strong> — Conectados para solucionar</p>
+            <p>Mantenimiento · Asistencia Técnica · Hardware · Software · Redes</p>
+        </div>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+
+</html>

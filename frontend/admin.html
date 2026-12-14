@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración — ConNexo</title>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="img/logo.png">
+  <style>
+    .admin-main {
+      min-height: calc(100vh - 150px);
+      padding: 40px 0 64px;
+    }
+
+    .login-card {
+      max-width: 420px;
+      margin: 24px auto;
+      background-color: var(--blanco);
+      border: 1px solid var(--borde-suave);
+      border-top: 5px solid var(--azul-acero);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(27, 58, 92, 0.08);
+    }
+
+    .login-card h1 {
+      font-size: 1.45rem;
+      color: var(--azul-acero);
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      color: var(--texto-secundario);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .panel-header h1 {
+      font-size: 1.65rem;
+      color: var(--azul-acero);
+    }
+
+    .panel-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-salir {
+      background-color: var(--azul-acero);
+      color: var(--blanco);
+    }
+
+    .btn-salir:hover {
+      background-color: var(--azul-acero-oscuro);
+    }
+
+    .filtros-box {
+      background-color: var(--blanco);
+      border: 1px solid var(--borde-suave);
+      border-radius: 10px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr auto;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .panel-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .tabla-contenedor {
+      background-color: var(--blanco);
+      border: 1px solid var(--borde-suave);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--borde-suave);
+    }
+
+    th {
+      background-color: var(--azul-acero);
+      color: var(--blanco);
+      font-weight: bold;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background-color: var(--celeste-claro);
+    }
+
+    .fila-no-leida {
+      font-weight: bold;
+      background-color: #F9FCFF;
+    }
+
+    .badge-estado {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: bold;
+    }
+
+    .badge-no-leida {
+      background-color: var(--celeste-claro);
+      color: var(--azul-acero);
+      border: 1px solid var(--celeste);
+    }
+
+    .badge-leida {
+      background-color: #EBFBEE;
+      color: var(--exito);
+      border: 1px solid #8CE99A;
+    }
+
+    .detalle-card {
+      background-color: var(--blanco);
+      border: 1px solid var(--borde-suave);
+      border-top: 4px solid var(--celeste);
+      border-radius: 10px;
+      padding: 22px;
+      position: sticky;
+      top: 92px;
+    }
+
+    .detalle-card h2 {
+      font-size: 1.2rem;
+      color: var(--azul-acero);
+      margin-bottom: 12px;
+    }
+
+    .detalle-item {
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      color: var(--texto-principal);
+    }
+
+    .detalle-mensaje {
+      background-color: var(--fondo-gris);
+      border: 1px solid var(--borde-suave);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 14px 0 18px;
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+      color: var(--texto-principal);
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .filtros-box,
+      .panel-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .detalle-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="contenedor header-contenido">
+      <a href="/index.html" class="marca">
+        <img src="/img/logo.png" alt="Logo ConNexo" width="42" height="42" />
+        <span class="marca-nombre">ConNexo</span>
+      </a>
+
+      <nav aria-label="Navegación de administración">
+        <ul class="nav-links">
+          <li><a href="/index.html">Volver al sitio</a></li>
+          <li><a href="/index.html#contacto">Formulario</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="contenedor">
+      <section id="vista-login" class="login-card">
+        <h1>Acceso Administrador</h1>
+        <p>Ingresá tus credenciales para gestionar las consultas recibidas en ConNexo.</p>
+
+        <form id="form-login">
+          <div class="campo">
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario" autocomplete="username" required />
+          </div>
+
+          <div class="campo">
+            <label for="password">Contraseña</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button type="submit" id="btn-login" class="btn btn-primario" style="width: 100%;">
+            Iniciar sesión
+          </button>
+
+          <div id="error-login" class="estado-envio"></div>
+        </form>
+      </section>
+
+      <section id="vista-panel" class="oculto">
+        <div class="panel-header">
+          <div>
+            <h1>Consultas recibidas</h1>
+            <p class="campo-error" id="panel-estado" style="color: var(--texto-secundario);"></p>
+          </div>
+
+          <div class="panel-acciones">
+            <button type="button" id="btn-recargar" class="btn btn-secundario" style="color: var(--azul-acero); border-color: var(--azul-acero);">
+              <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Actualizar
+            </button>
+            <button type="button" id="btn-logout" class="btn btn-salir">
+              <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cerrar sesión
+            </button>
+          </div>
+        </div>
+
+        <div class="filtros-box">
+          <div class="campo" style="margin-bottom: 0;">
+            <label for="filtro-estado">Estado</label>
+            <select id="filtro-estado">
+              <option value="todas">Todas</option>
+              <option value="no-leidas">No leídas</option>
+              <option value="leidas">Leídas</option>
+            </select>
+          </div>
+
+          <div class="campo" style="margin-bottom: 0;">
+            <label for="filtro-fecha">Fecha</label>
+            <input type="date" id="filtro-fecha" />
+          </div>
+
+          <div class="campo" style="margin-bottom: 0;">
+            <label for="filtro-busqueda">Buscar por nombre o email</label>
+            <input
+              type="text"
+              id="filtro-busqueda"
+              placeholder="Ej: Lucía o correo@ejemplo.com"
+            />
+          </div>
+
+          <button type="button" id="btn-limpiar-filtros" class="btn btn-primario">
+            Limpiar
+          </button>
+        </div>
+
+        <div class="panel-layout">
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Email</th>
+                  <th>Asunto</th>
+                  <th>Fecha</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-consultas">
+                <tr>
+                  <td colspan="5">Cargando consultas...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside id="panel-detalle" class="detalle-card">
+            <h2>Detalle de la consulta</h2>
+            <p style="color: var(--texto-secundario); font-size: 0.92rem;">
+              Hacé clic en una fila de la tabla para leer el mensaje completo y cambiar su estado.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <p><strong>ConNexo</strong> — Panel de Administración</p>
+    </div>
+  </footer>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
